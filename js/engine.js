@@ -231,7 +231,7 @@
     if (raw.length !== 4 || hex(raw) !== OEM_VERSION_HEX) throw new InputError("version", "Version.dat 內容與原廠不符。");
     if (!/^\d{8}$/.test(ymd)) throw new Error("bad date");
     const out = new Uint8Array(4);
-    putU32(out, 0, parseInt(ymd, 16)); // 以十六進位數字寫入，車機顯示 TW.YYYYMMDD
+    putU32(out, 0, parseInt(ymd, 10)); // 原廠格式：存十進位日期數字，車機以十六進位顯示（20250721 顯示為 TW.1350061）
     return out;
   }
   function versionDisplay(raw) { return "TW." + u32(raw, 0).toString(16).toUpperCase(); }

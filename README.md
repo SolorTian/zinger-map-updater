@@ -1,6 +1,6 @@
 # Zinger 圖資與測速一鍵更新工具（網頁版）
 
-在瀏覽器裡，把 Zinger CN-DB75T0CW 的原廠 `AppUpd.spd` 更新成包含最新政府測速點與部分 OpenStreetMap 道路速限的完整 `AppUpd.spd`。
+在瀏覽器裡，把 Zinger CN-DB75T0CW 的原廠 `AppUpd.spd` 更新成包含政府公開測速點與部分 OpenStreetMap 道路速限的完整 `AppUpd.spd`。
 
 - 檔案只在你的瀏覽器本機處理，不會上傳，原始檔也不會被修改。
 - 網頁：https://solortian.github.io/zinger-map-updater/
@@ -18,7 +18,7 @@
 
 - 既有測速點更新 58 筆，新增政府測速點 199 筆，測速點由 8,541 筆變為 8,740 筆。
 - 依 OpenStreetMap 更新 92 筆道路速限。
-- 圖資版本由 `TW.1350061` 改為 `TW.YYYYMMDD`（台北時間當天日期）；`String.ini` 的版本標籤加上 `_YYYYMMDD`。
+- 圖資版本沿用原廠編碼，把台北時間當天日期以十進位存入、在車機上以十六進位顯示（原廠 `TW.1350061` 即 20250721，20261229 為 `TW.135296D`）；軟體版本標籤則直接加上 `_YYYYMMDD`。
 - 容器格式維持原廠 AS_V27（617 個檔案、50 個目錄）。
 
 不加日期標記時，輸出與 Windows 一鍵工具的輸出逐位元相同（1,296,119,599 bytes，SHA-256 `f84d70f21be874c6ee73a1dd0a444654402e561d894a9e5da470c7cb630a744a`）。

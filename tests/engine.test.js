@@ -163,13 +163,13 @@ test("plan contents and offsets", () => {
   for (const p of plan.camera_updates) assert.ok(p.offset_in_ccd >= 0 && p.offset_in_ccd < plan.members[E.CCD].size);
   for (const p of plan.road_patches) assert.ok(p.offset_in_rdw >= 0 && p.offset_in_rdw < plan.members[E.RDW].size);
   const text = fs.readFileSync(path.join(__dirname, "../data/verified_plan.json"), "utf8");
-  assert.ok(!text.includes("gaexp") && !text.includes("C:\\\\"), "plan must not contain Windows user paths");
+  assert.ok(!/[A-Za-z]:\\\\/.test(text), "plan must not contain Windows user paths");
 });
 
-test("version stamp uses hex digits of the date", () => {
+test("version stamp stores the decimal date like the OEM", () => {
   const v = E.stampVersionDat(Uint8Array.from([0x61, 0x00, 0x35, 0x01]), "20261229");
-  assert.equal(E.hex(v), "29122620");
-  assert.equal(E.versionDisplay(v), "TW.20261229");
+  assert.equal(E.hex(v), "6d293501");
+  assert.equal(E.versionDisplay(v), "TW.135296D");
   assert.equal(E.versionDisplay(Uint8Array.from([0x61, 0x00, 0x35, 0x01])), "TW.1350061");
   assert.throws(() => E.stampVersionDat(Uint8Array.from([0, 0, 0, 0]), "20261229"));
   assert.equal(E.taipeiDate(new Date("2026-12-28T16:30:00Z")), "20261229");
@@ -210,7 +210,7 @@ test("assemble replaces members, updates sizes, and reversal restores original",
   const oby = Object.fromEntries(oi.files.map((f) => [f.path, f]));
   assert.equal(oby[E.CCD].size, added.data.length);
   assert.ok(Buffer.from(await get(out, oby[E.CCD])).equals(Buffer.from(added.data)));
-  assert.equal(E.versionDisplay(await get(out, oby[E.VERSION])), "TW.20261229");
+  assert.equal(E.versionDisplay(await get(out, oby[E.VERSION])), "TW.135296D");
   for (const p of ["/MAP/TW/TW.RDW", "/readme.txt"]) assert.ok(Buffer.from(await get(out, oby[p])).equals(Buffer.from(await get(blob, by[p]))));
   const restore = {};
   restore[E.CCD] = ccd; restore[E.VERSION] = ver; restore[E.STRING_INI] = ini;

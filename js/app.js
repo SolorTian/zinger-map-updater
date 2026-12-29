@@ -80,7 +80,7 @@
       const camCount = E.countCcd(E.parseCcd(ccdOut).tiles);
       if (camCount !== built.summary.camerasAfter) throw new Error("輸出檔的測速點筆數檢查未通過。");
       const verOut = await E.blobReader(blob).read(outBy[E.VERSION].offset, outBy[E.VERSION].size);
-      if (E.versionDisplay(verOut) !== "TW." + ymd) throw new Error("輸出檔的版本日期檢查未通過。");
+      if (E.versionDisplay(verOut) !== "TW." + parseInt(ymd, 10).toString(16).toUpperCase()) throw new Error("輸出檔的版本日期檢查未通過。");
       const sha = await E.sha256Blob(blob, (p) => setProgress(50 + p * 48, "正在計算輸出檔的 SHA-256 ..."));
       downloadUrl = URL.createObjectURL(blob);
       download.href = downloadUrl;
@@ -93,7 +93,7 @@
         ["既有測速點更新", s.cameraUpdates + " 筆"],
         ["新增政府測速點", s.newCameras + " 筆"],
         ["道路速限更新（OpenStreetMap）", s.roadPatches + " 筆"],
-        ["圖資版本", s.versionBefore + " → " + s.versionAfter],
+        ["圖資版本", s.versionBefore + " → " + s.versionAfter + "（" + ymd + "）"],
         ["軟體版本標籤", s.kernelBefore + " → " + s.kernelAfter],
         ["日期標記", ymd + "（台北時間）"],
         ["耗時", ((performance.now() - t0) / 1000).toFixed(1) + " 秒"],
