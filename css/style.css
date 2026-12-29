@@ -1,0 +1,26 @@
+:root { color-scheme: light; --fg:#1f2933; --muted:#5f6b76; --line:#dde3e8; --accent:#1f6f5c; --bg:#f6f8f8; --err:#9b2c2c; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--fg); background:var(--bg); line-height:1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 18px 48px; }
+h1 { font-size: 1.7rem; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; display:flex; align-items:center; gap:10px; }
+h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.lead { margin: 0 0 6px; }
+.note, .hint, .small p { color: var(--muted); font-size: .93rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-top:18px; }
+.step { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; align-items:center; justify-content:center; font-size:.95rem; }
+.links { padding-left: 1.2em; margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Consolas, monospace; background:#eef2f3; padding: 0 4px; border-radius:4px; }
+.file { display:block; border:2px dashed #b8c4c9; border-radius:10px; padding:26px 16px; text-align:center; cursor:pointer; color:var(--muted); }
+.file.over { border-color: var(--accent); background:#f0f7f5; }
+.file input { position:absolute; width:1px; height:1px; opacity:0; }
+button, .button { display:inline-block; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:12px 20px; font-size:1rem; cursor:pointer; text-decoration:none; }
+button:disabled { background:#a9b6b3; cursor:not-allowed; }
+.status { min-height: 1.4em; margin: 10px 0 0; }
+.error { color: var(--err); background:#fdf1f1; border:1px solid #f2caca; border-radius:8px; padding:10px 12px; }
+progress { width:100%; height: 12px; margin-top: 14px; }
+dl { display:grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 14px; }
+dt { color: var(--muted); }
+dd { margin:0; }
+footer { margin-top: 26px; color: var(--muted); font-size: .92rem; text-align:center; }
